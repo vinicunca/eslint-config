@@ -74,6 +74,7 @@ export async function markdown(
         'regexp/no-useless-dollar-replacements': OFF,
         'regexp/no-useless-flag': OFF,
         'style/indent': OFF,
+        'style/spaced-comment': OFF,
       },
     },
 

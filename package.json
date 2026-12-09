@@ -2,7 +2,7 @@
   "name": "@vinicunca/eslint-config",
   "type": "module",
   "version": "6.3.1",
-  "packageManager": "pnpm@12.21.0",
+  "packageManager": "pnpm@12.28.0",
   "description": "Vinicunca ESLint config",
   "author": {
     "name": "praburangki",
@@ -213,13 +213,13 @@
   },
   "inlinedDependencies": {
     "@eslint-community/eslint-utils": "4.10.1",
-    "@typescript-eslint/scope-manager": "8.70.0",
-    "@typescript-eslint/types": "8.70.0",
-    "@typescript-eslint/utils": "8.70.0",
-    "@typescript-eslint/visitor-keys": "8.70.0",
-    "@vinicunca/perkakas": "1.19.1",
+    "@typescript-eslint/scope-manager": "8.72.2",
+    "@typescript-eslint/types": "8.72.2",
+    "@typescript-eslint/utils": "8.72.2",
+    "@typescript-eslint/visitor-keys": "8.72.2",
+    "@vinicunca/perkakas": "1.21.0",
     "cached-factory": "0.3.0",
-    "eslint-plugin-erasable-syntax-only": "0.7.2",
+    "eslint-plugin-erasable-syntax-only": "0.7.3",
     "eslint-visitor-keys": [
       "3.4.3",
       "5.0.1"
