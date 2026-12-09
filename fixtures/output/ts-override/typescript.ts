@@ -8,10 +8,7 @@ type Person = {
 const people: Array<Person> = [
   { name: 'Alice', age: 30 },
   { name: 'Bob', age: 25 },
-  {
-    name: 'Charlie',
-    age: 35,
-  },
+  { name: 'Charlie', age: 35 },
 ];
 
 // eslint-disable-next-line no-console

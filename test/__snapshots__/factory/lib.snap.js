@@ -520,13 +520,7 @@
       "antfu/reasonable-newline",
       "antfu/top-level-function",
       "curly",
-      "style/array-bracket-newline",
-      "style/array-bracket-spacing",
-      "style/array-element-newline",
       "style/function-call-spacing",
-      "style/object-curly-newline",
-      "style/object-curly-spacing",
-      "style/object-property-newline",
     ],
   },
   {

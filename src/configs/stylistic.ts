@@ -1,6 +1,6 @@
 import type { OptionsOverrides, StylisticConfig, TypedFlatConfigItem } from '../types';
 
-import { ALWAYS, CONSISTENT, ERROR, NEVER } from '../flags';
+import { ALWAYS, ERROR, NEVER } from '../flags';
 import { pluginAntfu } from '../plugins';
 import { interopDefault } from '../utils';
 
@@ -63,12 +63,6 @@ export async function stylistic(
 
         'curly': [ERROR, 'all'],
 
-        'style/array-bracket-newline': [ERROR, CONSISTENT],
-
-        'style/array-bracket-spacing': [ERROR, NEVER],
-
-        'style/array-element-newline': [ERROR, CONSISTENT],
-
         'style/arrow-parens': [ERROR, ALWAYS],
 
         'style/brace-style': [ERROR],
@@ -81,18 +75,6 @@ export async function stylistic(
         ],
 
         'style/member-delimiter-style': [ERROR],
-
-        'style/object-curly-newline': [
-          ERROR,
-          { consistent: true, multiline: true },
-        ],
-
-        'style/object-curly-spacing': [ERROR, ALWAYS],
-
-        'style/object-property-newline': [
-          ERROR,
-          { allowAllPropertiesOnSameLine: true },
-        ],
 
         'style/operator-linebreak': [ERROR, 'before'],
 
