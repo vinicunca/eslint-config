@@ -4,6 +4,7 @@ import { assert, describe, expect, it } from 'vitest';
 import { vinicuncaESLint } from '../src/base';
 import { CONFIG_PRESET_FULL_OFF } from '../src/config-presets';
 import { typescript } from '../src/configs/typescript';
+import { ERROR, OFF } from '../src/flags';
 
 async function createESLint(options: OptionsConfig) {
   const configs = await vinicuncaESLint({
@@ -23,8 +24,8 @@ describe('markdown options', () => {
     const eslint = await createESLint({
       markdown: {
         gfm: false,
-        overridesMarkdown: { 'markdown/no-empty-links': 'off' },
-        overrides: { 'no-console': 'error' },
+        overridesMarkdown: { 'markdown/no-empty-links': OFF },
+        overrides: { 'no-console': ERROR },
       },
     });
 
@@ -108,7 +109,7 @@ describe('antislop defaults', () => {
     expect(result.messages.some((message) => message.ruleId === 'sonarjs/no-identical-conditions')).toBe(true);
 
     const [markdownResult] = await eslint.lintText('# Example\n\nText with an em dash \u2014 here.\n', { filePath: 'example.md' });
-    expect(markdownResult.messages.some((message) => message.ruleId === 'slop/no-em-dash')).toBe(false);
+    expect(markdownResult.messages.some((message) => message.ruleId === 'slop/no-em-dash')).toBe(true);
 
     const [fencedCssResult] = await eslint.lintText('# Example\n\n```css\n.example { color: red; }\n```\n', { filePath: 'example.md' });
     expect(fencedCssResult.fatalErrorCount).toBe(0);

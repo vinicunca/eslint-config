@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { ESLint } from 'eslint';
 import { describe, expect, it } from 'vitest';
 import { vinicuncaESLint } from '../src';
+import { OFF } from '../src/flags';
 
 describe('jsx-a11y rules', () => {
   const createESLint = async (options?: OptionsConfig) => {
@@ -72,7 +73,7 @@ describe('jsx-a11y rules', () => {
       jsx: {
         a11y: {
           overrides: {
-            'jsx-a11y/anchor-is-valid': 'off',
+            'jsx-a11y/anchor-is-valid': OFF,
           },
         },
       },

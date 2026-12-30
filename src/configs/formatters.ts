@@ -2,6 +2,7 @@ import type { OptionsFormatters, StylisticConfig, TypedFlatConfigItem } from '..
 import type { VendoredPrettierOptions, VendoredPrettierRuleOptions } from '../vendor/prettier-types';
 
 import { isPackageExists } from 'local-pkg';
+import { ERROR, OFF } from '../flags';
 import { GLOB_ASTRO, GLOB_ASTRO_TS, GLOB_CSS, GLOB_GRAPHQL, GLOB_HTML, GLOB_LESS, GLOB_MARKDOWN, GLOB_POSTCSS, GLOB_SCSS, GLOB_SVG, GLOB_XML } from '../globs';
 import { ensurePackages, interopDefault, isPackageInScope, parserPlain } from '../utils';
 import { STYLISTIC_CONFIG_DEFAULTS } from './stylistic';
@@ -45,7 +46,7 @@ function buildCssConfigs(prettierOptions: VendoredPrettierOptions): Array<TypedF
     name,
     rules: {
       'format/prettier': [
-        'error',
+        ERROR,
         mergePrettierOptions(prettierOptions, { parser }),
       ],
     },
@@ -66,7 +67,7 @@ function buildXmlLikeConfig(
     name,
     rules: {
       'format/prettier': [
-        'error',
+        ERROR,
         mergePrettierOptions({
           ...prettierXmlOptions,
           ...prettierOptions,
@@ -107,10 +108,10 @@ function buildMarkdownConfigs(
       name: 'vinicunca/formatter/markdown',
       rules: {
         [`format/${formater}`]: [
-          'error',
+          ERROR,
           formater === 'prettier'
             ? mergePrettierOptions(prettierOptions, {
-                embeddedLanguageFormatting: 'off',
+                embeddedLanguageFormatting: OFF,
                 parser: 'markdown',
               })
             : {
@@ -131,9 +132,9 @@ function buildMarkdownConfigs(
       name: 'vinicunca/formatter/slidev',
       rules: {
         'format/prettier': [
-          'error',
+          ERROR,
           mergePrettierOptions(prettierOptions, {
-            embeddedLanguageFormatting: 'off',
+            embeddedLanguageFormatting: OFF,
             parser: 'slidev',
             plugins: [
               'prettier-plugin-slidev',
@@ -147,7 +148,9 @@ function buildMarkdownConfigs(
   return configs;
 }
 
-function buildAstroConfigs(prettierOptions: VendoredPrettierOptions): Array<TypedFlatConfigItem> {
+async function buildAstroConfigs(prettierOptions: VendoredPrettierOptions): Promise<Array<TypedFlatConfigItem>> {
+  const pluginStylistic = await interopDefault(import('@stylistic/eslint-plugin'));
+
   return [
     {
       files: [GLOB_ASTRO],
@@ -157,7 +160,7 @@ function buildAstroConfigs(prettierOptions: VendoredPrettierOptions): Array<Type
       name: 'vinicunca/formatter/astro',
       rules: {
         'format/prettier': [
-          'error',
+          ERROR,
           mergePrettierOptions(prettierOptions, {
             parser: 'astro',
             plugins: [
@@ -171,13 +174,15 @@ function buildAstroConfigs(prettierOptions: VendoredPrettierOptions): Array<Type
       files: [GLOB_ASTRO, GLOB_ASTRO_TS],
       name: 'vinicunca/formatter/astro/disables',
       rules: {
-        'style/arrow-parens': 'off',
-        'style/block-spacing': 'off',
-        'style/comma-dangle': 'off',
-        'style/indent': 'off',
-        'style/no-multi-spaces': 'off',
-        'style/quotes': 'off',
-        'style/semi': 'off',
+        'antfu/consistent-chaining': OFF,
+        'antfu/consistent-list-newline': OFF,
+        'antfu/if-newline': OFF,
+        'antfu/reasonable-newline': OFF,
+        ...Object.fromEntries(
+          Object.keys(pluginStylistic.rules)
+            .sort()
+            .map((rule) => [`style/${rule}`, OFF]),
+        ),
       },
     },
   ];
@@ -210,7 +215,7 @@ function buildHtmlConfig(prettierOptions: VendoredPrettierOptions): TypedFlatCon
     name: 'vinicunca/formatter/html',
     rules: {
       'format/prettier': [
-        'error',
+        ERROR,
         mergePrettierOptions(prettierOptions, {
           parser: 'html',
         }),
@@ -228,7 +233,7 @@ function buildGraphqlConfig(prettierOptions: VendoredPrettierOptions): TypedFlat
     name: 'vinicunca/formatter/graphql',
     rules: {
       'format/prettier': [
-        'error',
+        ERROR,
         mergePrettierOptions(prettierOptions, {
           parser: 'graphql',
         }),
@@ -338,7 +343,7 @@ export async function formatters(
   }
 
   if (options.astro) {
-    configs.push(...buildAstroConfigs(prettierOptions));
+    configs.push(...await buildAstroConfigs(prettierOptions));
   }
 
   if (options.graphql) {

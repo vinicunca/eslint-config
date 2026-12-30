@@ -2,6 +2,7 @@ import type { OptionsConfig, TypedFlatConfigItem } from '../src/types';
 import { it } from 'vitest';
 import { vinicuncaESLint } from '../src/base';
 import { CONFIG_PRESET_FULL_OFF, CONFIG_PRESET_FULL_ON } from '../src/config-presets';
+import { OFF } from '../src/flags';
 
 interface Suite {
   name: string;
@@ -94,7 +95,7 @@ function serializeConfigs(configs: Array<TypedFlatConfigItem>) {
     if (c.rules) {
       clone.rules = Object.entries(c.rules)
         .map(([rule, value]) => {
-          if (value === 'off' || value === 0) {
+          if (value === OFF || value === 0) {
             return `- ${rule}`;
           }
           return rule;

@@ -58,7 +58,7 @@ export async function stylistic(
 
         'antfu/consistent-chaining': ERROR,
         'antfu/consistent-list-newline': ERROR,
-        'antfu/reasonable-newline': 'error',
+        'antfu/reasonable-newline': ERROR,
         'antfu/top-level-function': ERROR,
 
         'curly': [ERROR, 'all'],
@@ -100,7 +100,7 @@ export async function stylistic(
         ],
 
         'style/yield-star-spacing': [
-          'error',
+          ERROR,
           { after: true, before: false },
         ],
 

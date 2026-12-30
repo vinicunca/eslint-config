@@ -6,6 +6,7 @@ import { FlatConfigComposer } from 'eslint-flat-config-utils';
 import { findUpSync } from 'find-up-simple';
 import { isPackageExists } from 'local-pkg';
 import {
+  angular,
   antislop,
   astro,
   command,
@@ -85,6 +86,7 @@ export function vinicuncaESLint(
   ...userConfigs: Array<Awaitable<TypedFlatConfigItem | Array<TypedFlatConfigItem> | FlatConfigComposer<any, any> | Array<Linter.Config>>>
 ): FlatConfigComposer<TypedFlatConfigItem, ConfigNames> {
   const {
+    angular: enableAngular = false,
     antislop: enableAntislop = true,
     astro: enableAstro = false,
     autoRenamePlugins = true,
@@ -412,6 +414,15 @@ export function vinicuncaESLint(
           ? {}
           : stylisticOptions,
       ),
+    );
+  }
+
+  // Registered after the formatters, whose plain HTML parser would crash the `angular-template` rules
+  if (enableAngular) {
+    configs.push(
+      angular({
+        overrides: getOverrides(options, 'angular'),
+      }),
     );
   }
 

@@ -9,6 +9,486 @@ export interface RuleOptions {
    */
   'accessor-pairs'?: Linter.RuleEntry<AccessorPairs>
   /**
+   * [Accessibility] Enforces alternate text for elements which require the alt, aria-label, aria-labelledby attributes.
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/alt-text.md
+   */
+  'angular-template/alt-text'?: Linter.RuleEntry<[]>
+  /**
+   * Ensures that HTML attributes and Angular bindings are sorted based on an expected order
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/attributes-order.md
+   */
+  'angular-template/attributes-order'?: Linter.RuleEntry<AngularTemplateAttributesOrder>
+  /**
+   * Ensures that the two-way data binding syntax is correct
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/banana-in-box.md
+   */
+  'angular-template/banana-in-box'?: Linter.RuleEntry<[]>
+  /**
+   * Ensures that a button has a valid type specified
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/button-has-type.md
+   */
+  'angular-template/button-has-type'?: Linter.RuleEntry<AngularTemplateButtonHasType>
+  /**
+   * [Accessibility] Ensures that the click event is accompanied with at least one key event keyup, keydown or keypress.
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/click-events-have-key-events.md
+   */
+  'angular-template/click-events-have-key-events'?: Linter.RuleEntry<AngularTemplateClickEventsHaveKeyEvents>
+  /**
+   * The conditional complexity should not exceed a rational limit
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/conditional-complexity.md
+   */
+  'angular-template/conditional-complexity'?: Linter.RuleEntry<AngularTemplateConditionalComplexity>
+  /**
+   * Checks cyclomatic complexity against a specified limit. It is a quantitative measure of the number of linearly independent paths through a program's source code
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/cyclomatic-complexity.md
+   */
+  'angular-template/cyclomatic-complexity'?: Linter.RuleEntry<AngularTemplateCyclomaticComplexity>
+  /**
+   * [Accessibility] Ensures that the heading, anchor and button elements have content in them
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/elements-content.md
+   */
+  'angular-template/elements-content'?: Linter.RuleEntry<AngularTemplateElementsContent>
+  /**
+   * Requires `===` and `!==` in place of `==` and `!=`
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/eqeqeq.md
+   */
+  'angular-template/eqeqeq'?: Linter.RuleEntry<AngularTemplateEqeqeq>
+  /**
+   * Ensures following best practices for i18n. Checks for missing i18n attributes on elements and attributes containing texts. Can also check for texts without i18n attribute, elements that do not use custom ID (@@) feature and duplicate custom IDs
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/i18n.md
+   */
+  'angular-template/i18n'?: Linter.RuleEntry<AngularTemplateI18N>
+  /**
+   * [Accessibility] Ensures that elements with interactive handlers like `(click)` are focusable.
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/interactive-supports-focus.md
+   */
+  'angular-template/interactive-supports-focus'?: Linter.RuleEntry<AngularTemplateInteractiveSupportsFocus>
+  /**
+   * [Accessibility] Ensures that a label element/component is associated with a form element
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/label-has-associated-control.md
+   */
+  'angular-template/label-has-associated-control'?: Linter.RuleEntry<AngularTemplateLabelHasAssociatedControl>
+  /**
+   * [Accessibility] Ensures that the mouse events `mouseout` and `mouseover` are accompanied by `focus` and `blur` events respectively. Coding for the keyboard is important for users with physical disabilities who cannot use a mouse, AT compatibility, and screenreader users. See more at https://www.w3.org/WAI/WCAG21/Understanding/keyboard
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/mouse-events-have-key-events.md
+   */
+  'angular-template/mouse-events-have-key-events'?: Linter.RuleEntry<[]>
+  /**
+   * The use of "$any" nullifies the compile-time benefits of Angular's type system
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/no-any.md
+   */
+  'angular-template/no-any'?: Linter.RuleEntry<[]>
+  /**
+   * [Accessibility] Ensures that the `autofocus` attribute is not used
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/no-autofocus.md
+   */
+  'angular-template/no-autofocus'?: Linter.RuleEntry<[]>
+  /**
+   * Disallows calling expressions in templates, except for output handlers
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/no-call-expression.md
+   */
+  'angular-template/no-call-expression'?: Linter.RuleEntry<AngularTemplateNoCallExpression>
+  /**
+   * [Accessibility] Enforces that no distracting elements are used
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/no-distracting-elements.md
+   */
+  'angular-template/no-distracting-elements'?: Linter.RuleEntry<[]>
+  /**
+   * Ensures that there are no duplicate input properties or output event listeners
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/no-duplicate-attributes.md
+   */
+  'angular-template/no-duplicate-attributes'?: Linter.RuleEntry<AngularTemplateNoDuplicateAttributes>
+  /**
+   * Ensures that control flow blocks are not empty. Empty control flow blocks usually occur due to refactoring that wasn't completed. They can cause confusion when reading code.
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/no-empty-control-flow.md
+   */
+  'angular-template/no-empty-control-flow'?: Linter.RuleEntry<[]>
+  /**
+   * Disallows the use of inline styles in HTML templates
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/no-inline-styles.md
+   */
+  'angular-template/no-inline-styles'?: Linter.RuleEntry<AngularTemplateNoInlineStyles>
+  /**
+   * Ensures that property-binding is used instead of interpolation in attributes.
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/no-interpolation-in-attributes.md
+   */
+  'angular-template/no-interpolation-in-attributes'?: Linter.RuleEntry<AngularTemplateNoInterpolationInAttributes>
+  /**
+   * Disallows whitespace in object keys of `[class]` bindings, which makes Angular silently drop the key or the browser throw
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/no-multi-token-class-key.md
+   */
+  'angular-template/no-multi-token-class-key'?: Linter.RuleEntry<[]>
+  /**
+   * Ensures that async pipe results, as well as values used with the async pipe, are not negated
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/no-negated-async.md
+   */
+  'angular-template/no-negated-async'?: Linter.RuleEntry<[]>
+  /**
+   * Denies nesting of `<p>` and `<a>` tags.
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/no-nested-tags.md
+   */
+  'angular-template/no-nested-tags'?: Linter.RuleEntry<[]>
+  /**
+   * Disallows the non-null assertion operator (!) in templates
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/no-non-null-assertion.md
+   */
+  'angular-template/no-non-null-assertion'?: Linter.RuleEntry<[]>
+  /**
+   * Disallows using `outerHTML` on elements, which breaks change detection and detaches the element from the Angular view
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/no-outerhtml.md
+   */
+  'angular-template/no-outerhtml'?: Linter.RuleEntry<[]>
+  /**
+   * Ensures that the `tabindex` attribute is not positive
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/no-positive-tabindex.md
+   */
+  'angular-template/no-positive-tabindex'?: Linter.RuleEntry<[]>
+  /**
+   * Prefer using `@else` instead of a second `@if` with the opposite condition to reduce code and make it easier to read.
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/prefer-at-else.md
+   */
+  'angular-template/prefer-at-else'?: Linter.RuleEntry<[]>
+  /**
+   * Prefer using `@empty` with `@for` loops instead of a separate `@if` or `@else` block to reduce code and make it easier to read.
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/prefer-at-empty.md
+   */
+  'angular-template/prefer-at-empty'?: Linter.RuleEntry<[]>
+  /**
+   * Encourages the use of Angular built-in pipes (e.g. lowercase, uppercase, titlecase) instead of certain JavaScript methods in Angular templates.
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/prefer-built-in-pipes.md
+   */
+  'angular-template/prefer-built-in-pipes'?: Linter.RuleEntry<AngularTemplatePreferBuiltInPipes>
+  /**
+   * Suggests using [class] bindings over ngClass where applicable
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/prefer-class-binding.md
+   */
+  'angular-template/prefer-class-binding'?: Linter.RuleEntry<[]>
+  /**
+   * Ensures that contextual variables are used in @for blocks where possible instead of aliasing them.
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/prefer-contextual-for-variables.md
+   */
+  'angular-template/prefer-contextual-for-variables'?: Linter.RuleEntry<AngularTemplatePreferContextualForVariables>
+  /**
+   * Ensures that the built-in control flow is used.
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/prefer-control-flow.md
+   */
+  'angular-template/prefer-control-flow'?: Linter.RuleEntry<[]>
+  /**
+   * Prefer using `@let` to reuse the result of an async pipe when the same expression is subscribed to multiple times in a template view.
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/prefer-let-for-async-pipe.md
+   */
+  'angular-template/prefer-let-for-async-pipe'?: Linter.RuleEntry<[]>
+  /**
+   * Ensures ngSrc is used instead of src for img elements
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/prefer-ngsrc.md
+   */
+  'angular-template/prefer-ngsrc'?: Linter.RuleEntry<[]>
+  /**
+   * Ensures that self-closing tags are used for elements with a closing tag but no content.
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/prefer-self-closing-tags.md
+   */
+  'angular-template/prefer-self-closing-tags'?: Linter.RuleEntry<[]>
+  /**
+   * Ensures that static string values use property assignment instead of property binding.
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/prefer-static-string-properties.md
+   */
+  'angular-template/prefer-static-string-properties'?: Linter.RuleEntry<AngularTemplatePreferStaticStringProperties>
+  /**
+   * Suggests using [style] bindings over ngStyle where applicable
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/prefer-style-binding.md
+   */
+  'angular-template/prefer-style-binding'?: Linter.RuleEntry<AngularTemplatePreferStyleBinding>
+  /**
+   * Ensure that template literals are used instead of concatenating strings or expressions.
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/prefer-template-literal.md
+   */
+  'angular-template/prefer-template-literal'?: Linter.RuleEntry<[]>
+  /**
+   * Requires a `@default` block on every `@switch` to ensure all cases are handled. This is the template equivalent of the `@typescript-eslint/switch-exhaustiveness-check` rule.
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/require-switch-default.md
+   */
+  'angular-template/require-switch-default'?: Linter.RuleEntry<[]>
+  /**
+   * [Accessibility] Ensures elements with ARIA roles have all required properties for that role.
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/role-has-required-aria.md
+   */
+  'angular-template/role-has-required-aria'?: Linter.RuleEntry<[]>
+  /**
+   * [Accessibility] Ensures that the `scope` attribute is only used on the `<th>` element
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/table-scope.md
+   */
+  'angular-template/table-scope'?: Linter.RuleEntry<[]>
+  /**
+   * Ensures trackBy function is used
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/use-track-by-function.md
+   */
+  'angular-template/use-track-by-function'?: Linter.RuleEntry<AngularTemplateUseTrackByFunction>
+  /**
+   * [Accessibility] Ensures that correct ARIA attributes and respective values are used
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/valid-aria.md
+   */
+  'angular-template/valid-aria'?: Linter.RuleEntry<[]>
+  /**
+   * Classes decorated with @Component must have suffix "Component" (or custom) in their name. Note: As of v20, this is no longer recommended by the Angular Team.
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/component-class-suffix.md
+   */
+  'angular/component-class-suffix'?: Linter.RuleEntry<AngularComponentClassSuffix>
+  /**
+   * Enforces a maximum number of lines in inline template, styles and animations.
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/component-max-inline-declarations.md
+   */
+  'angular/component-max-inline-declarations'?: Linter.RuleEntry<AngularComponentMaxInlineDeclarations>
+  /**
+   * Component selectors should follow given naming rules. See more at https://angular.dev/style-guide#choosing-component-selectors.
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/component-selector.md
+   */
+  'angular/component-selector'?: Linter.RuleEntry<AngularComponentSelector>
+  /**
+   * Ensures that computed() returns a value. Omitting the value is likely a mistake.
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/computed-must-return.md
+   */
+  'angular/computed-must-return'?: Linter.RuleEntry<[]>
+  /**
+   * Ensures consistent usage of `styles`/`styleUrls`/`styleUrl` within Component metadata
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/consistent-component-styles.md
+   */
+  'angular/consistent-component-styles'?: Linter.RuleEntry<AngularConsistentComponentStyles>
+  /**
+   * Ensures that classes use contextual decorators in their body
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/contextual-decorator.md
+   */
+  'angular/contextual-decorator'?: Linter.RuleEntry<[]>
+  /**
+   * Ensures that lifecycle methods are used in a correct context
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/contextual-lifecycle.md
+   */
+  'angular/contextual-lifecycle'?: Linter.RuleEntry<[]>
+  /**
+   * Classes decorated with @Directive must have suffix "Directive" (or custom) in their name. Note: As of v20, this is no longer recommended by the Angular Team.
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/directive-class-suffix.md
+   */
+  'angular/directive-class-suffix'?: Linter.RuleEntry<AngularDirectiveClassSuffix>
+  /**
+   * Directive selectors should follow given naming rules. See more at https://angular.dev/style-guide#choosing-directive-selectors.
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/directive-selector.md
+   */
+  'angular/directive-selector'?: Linter.RuleEntry<AngularDirectiveSelector>
+  /**
+   * Requires inject() calls to be declared at the top of the class, before any other member
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/inject-at-top.md
+   */
+  'angular/inject-at-top'?: Linter.RuleEntry<AngularInjectAtTop>
+  /**
+   * Angular Lifecycle methods should not be async. Angular does not wait for async lifecycle but the code incorrectly suggests it does.
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/no-async-lifecycle-method.md
+   */
+  'angular/no-async-lifecycle-method'?: Linter.RuleEntry<[]>
+  /**
+   * The @Attribute decorator is used to obtain a single value for an attribute. This is a much less common use case than getting a stream of values (using @Input), so the @Attribute decorator is often mistakenly used when @Input is intended. This rule disallows the usage of @Attribute decorator entirely to prevent these mistakes.
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/no-attribute-decorator.md
+   */
+  'angular/no-attribute-decorator'?: Linter.RuleEntry<[]>
+  /**
+   * Disallow using code which is marked as developer preview
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/no-developer-preview.md
+   */
+  'angular/no-developer-preview'?: Linter.RuleEntry<[]>
+  /**
+   * Ensures that metadata arrays do not contain duplicate entries.
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/no-duplicates-in-metadata-arrays.md
+   */
+  'angular/no-duplicates-in-metadata-arrays'?: Linter.RuleEntry<[]>
+  /**
+   * Disallows declaring empty lifecycle methods
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/no-empty-lifecycle-method.md
+   */
+  'angular/no-empty-lifecycle-method'?: Linter.RuleEntry<[]>
+  /**
+   * Disallow using code which is marked as experimental
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/no-experimental.md
+   */
+  'angular/no-experimental'?: Linter.RuleEntry<AngularNoExperimental>
+  /**
+   * Disallows usage of `forwardRef` references for DI
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/no-forward-ref.md
+   */
+  'angular/no-forward-ref'?: Linter.RuleEntry<[]>
+  /**
+   * Disallows usage of the global `document` inside Angular classes. The global is not available during server-side rendering. Use `inject(DOCUMENT)` instead.
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/no-global-document.md
+   */
+  'angular/no-global-document'?: Linter.RuleEntry<AngularNoGlobalDocument>
+  /**
+   * Ensures that `takeUntilDestroyed()` is called with an explicit `DestroyRef` when used outside of an injection context
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/no-implicit-take-until-destroyed.md
+   */
+  'angular/no-implicit-take-until-destroyed'?: Linter.RuleEntry<[]>
+  /**
+   * Ensures that input bindings, including aliases, are not named or prefixed by the configured disallowed prefixes
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/no-input-prefix.md
+   */
+  'angular/no-input-prefix'?: Linter.RuleEntry<AngularNoInputPrefix>
+  /**
+   * Ensures that input bindings are not aliased
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/no-input-rename.md
+   */
+  'angular/no-input-rename'?: Linter.RuleEntry<AngularNoInputRename>
+  /**
+   * Disallows usage of the `inputs` metadata property
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/no-inputs-metadata-property.md
+   */
+  'angular/no-inputs-metadata-property'?: Linter.RuleEntry<[]>
+  /**
+   * Disallows explicit calls to lifecycle methods
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/no-lifecycle-call.md
+   */
+  'angular/no-lifecycle-call'?: Linter.RuleEntry<[]>
+  /**
+   * Ensures that output bindings, including aliases, are not named as standard DOM events
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/no-output-native.md
+   */
+  'angular/no-output-native'?: Linter.RuleEntry<[]>
+  /**
+   * Ensures that output bindings, including aliases, are not named "on", nor prefixed with it. See more at https://angular.dev/guide/components/outputs#choosing-event-names
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/no-output-on-prefix.md
+   */
+  'angular/no-output-on-prefix'?: Linter.RuleEntry<[]>
+  /**
+   * Ensures that output bindings are not aliased
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/no-output-rename.md
+   */
+  'angular/no-output-rename'?: Linter.RuleEntry<[]>
+  /**
+   * Disallows usage of the `outputs` metadata property
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/no-outputs-metadata-property.md
+   */
+  'angular/no-outputs-metadata-property'?: Linter.RuleEntry<[]>
+  /**
+   * Disallows the declaration of impure pipes
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/no-pipe-impure.md
+   */
+  'angular/no-pipe-impure'?: Linter.RuleEntry<[]>
+  /**
+   * Disallows usage of the `queries` metadata property.
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/no-queries-metadata-property.md
+   */
+  'angular/no-queries-metadata-property'?: Linter.RuleEntry<[]>
+  /**
+   * Warns user about unintentionally doing logic on the signal, rather than the signal's value
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/no-uncalled-signals.md
+   */
+  'angular/no-uncalled-signals'?: Linter.RuleEntry<[]>
+  /**
+   * Enforce consistent prefix for pipes.
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/pipe-prefix.md
+   */
+  'angular/pipe-prefix'?: Linter.RuleEntry<AngularPipePrefix>
+  /**
+   * Use `host` metadata property instead of `@HostBinding` and `HostListener`
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/prefer-host-metadata-property.md
+   */
+  'angular/prefer-host-metadata-property'?: Linter.RuleEntry<[]>
+  /**
+   * Prefer using the inject() function over constructor parameter injection
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/prefer-inject.md
+   */
+  'angular/prefer-inject'?: Linter.RuleEntry<[]>
+  /**
+   * Ensures components do not opt out of the default `ChangeDetectionStrategy.OnPush` change detection strategy
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/prefer-on-push-component-change-detection.md
+   */
+  'angular/prefer-on-push-component-change-detection'?: Linter.RuleEntry<AngularPreferOnPushComponentChangeDetection>
+  /**
+   * Use `OutputEmitterRef` instead of `@Output()`
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/prefer-output-emitter-ref.md
+   */
+  'angular/prefer-output-emitter-ref'?: Linter.RuleEntry<[]>
+  /**
+   * Prefer to declare `@Output`, `OutputEmitterRef` and `OutputRef` as `readonly` since they are not supposed to be reassigned
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/prefer-output-readonly.md
+   */
+  'angular/prefer-output-readonly'?: Linter.RuleEntry<[]>
+  /**
+   * Prefer the `@Service()` decorator over `@Injectable({ providedIn: 'root' })`
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/prefer-service-decorator.md
+   */
+  'angular/prefer-service-decorator'?: Linter.RuleEntry<[]>
+  /**
+   * Use `model` instead of `input` and `output` for two-way bindings
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/prefer-signal-model.md
+   */
+  'angular/prefer-signal-model'?: Linter.RuleEntry<AngularPreferSignalModel>
+  /**
+   * Use readonly signals instead of `@Input()`, `@ViewChild()` and other legacy decorators
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/prefer-signals.md
+   */
+  'angular/prefer-signals'?: Linter.RuleEntry<AngularPreferSignals>
+  /**
+   * Ensures Components, Directives and Pipes do not opt out of standalone.
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/prefer-standalone.md
+   */
+  'angular/prefer-standalone'?: Linter.RuleEntry<AngularPreferStandalone>
+  /**
+   * Ensures that reactive contexts such as computed(), linkedSignal() and effect() read at least one reactive value (a signal). A reactive context with no reactive dependencies never re-runs, which is almost always a mistake.
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/reactive-context-must-read-signal.md
+   */
+  'angular/reactive-context-must-read-signal'?: Linter.RuleEntry<AngularReactiveContextMustReadSignal>
+  /**
+   * The ./ and ../ prefix is standard syntax for relative URLs; don't depend on Angular's current ability to do without that prefix.
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/relative-url-prefix.md
+   */
+  'angular/relative-url-prefix'?: Linter.RuleEntry<[]>
+  /**
+   * Ensures that lifecycle methods are defined on the object's prototype instead of on an instance.
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/require-lifecycle-on-prototype.md
+   */
+  'angular/require-lifecycle-on-prototype'?: Linter.RuleEntry<[]>
+  /**
+   * Ensures that $localize tagged messages contain helpful metadata to aid with translations.
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/require-localize-metadata.md
+   */
+  'angular/require-localize-metadata'?: Linter.RuleEntry<AngularRequireLocalizeMetadata>
+  /**
+   * Ensures that $localize tagged messages can use runtime-loaded translations.
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/runtime-localize.md
+   */
+  'angular/runtime-localize'?: Linter.RuleEntry<[]>
+  /**
+   * Ensures that keys in type decorators (Component, Directive, Injectable, NgModule, Pipe) are sorted in a consistent order
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/sort-keys-in-type-decorator.md
+   */
+  'angular/sort-keys-in-type-decorator'?: Linter.RuleEntry<AngularSortKeysInTypeDecorator>
+  /**
+   * Ensures that lifecycle methods are declared in order of execution
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/sort-lifecycle-methods.md
+   */
+  'angular/sort-lifecycle-methods'?: Linter.RuleEntry<[]>
+  /**
+   * Component selector must be declared
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/use-component-selector.md
+   */
+  'angular/use-component-selector'?: Linter.RuleEntry<[]>
+  /**
+   * Disallows using `ViewEncapsulation.None`
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/use-component-view-encapsulation.md
+   */
+  'angular/use-component-view-encapsulation'?: Linter.RuleEntry<[]>
+  /**
+   * Using the `providedIn` property makes `Injectables` tree-shakable
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/use-injectable-provided-in.md
+   */
+  'angular/use-injectable-provided-in'?: Linter.RuleEntry<AngularUseInjectableProvidedIn>
+  /**
+   * Ensures that classes implement lifecycle interfaces corresponding to the declared lifecycle methods. See more at https://angular.dev/style-guide#use-lifecycle-hook-interfaces
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/use-lifecycle-interface.md
+   */
+  'angular/use-lifecycle-interface'?: Linter.RuleEntry<[]>
+  /**
+   * Ensures that `Pipes` implement `PipeTransform` interface
+   * @see https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules/use-pipe-transform-interface.md
+   */
+  'angular/use-pipe-transform-interface'?: Linter.RuleEntry<[]>
+  /**
    * Enforce consistent line breaks for chaining member access
    * @see https://github.com/antfu/eslint-plugin-antfu/blob/main/src/rules/consistent-chaining.md
    */
@@ -12226,6 +12706,270 @@ type AccessorPairs = []|[{
   enforceForClassMembers?: boolean
   enforceForTSTypes?: boolean
 }]
+// ----- angular-template/attributes-order -----
+type AngularTemplateAttributesOrder = []|[{
+  alphabetical?: boolean
+  
+  order?: [string, string, string, string, string, string, ...(string)[]]
+  
+  customGroups?: {
+    
+    groupName: string
+    
+    attributeNamePattern: string
+  }[]
+}]
+// ----- angular-template/button-has-type -----
+type AngularTemplateButtonHasType = []|[{
+  
+  ignoreWithDirectives?: string[]
+}]
+// ----- angular-template/click-events-have-key-events -----
+type AngularTemplateClickEventsHaveKeyEvents = []|[{
+  
+  ignoreWithDirectives?: string[]
+  
+  requireKeyCode?: boolean
+  
+  allowedKeyCodes?: string[]
+}]
+// ----- angular-template/conditional-complexity -----
+type AngularTemplateConditionalComplexity = []|[{
+  maxComplexity?: number
+}]
+// ----- angular-template/cyclomatic-complexity -----
+type AngularTemplateCyclomaticComplexity = []|[{
+  maxComplexity?: number
+  variant?: ("classic" | "modified")
+}]
+// ----- angular-template/elements-content -----
+type AngularTemplateElementsContent = []|[{
+  allowList?: string[]
+}]
+// ----- angular-template/eqeqeq -----
+type AngularTemplateEqeqeq = []|[{
+  allowNullOrUndefined?: boolean
+}]
+// ----- angular-template/i18n -----
+type AngularTemplateI18N = []|[{
+  allowMarkupInContent?: boolean
+  boundTextAllowedPattern?: string
+  checkAttributes?: boolean
+  checkDuplicateId?: boolean
+  checkId?: boolean
+  checkText?: boolean
+  ignoreAttributes?: string[]
+  ignoreTags?: string[]
+  requireDescription?: boolean
+  requireMeaning?: boolean
+}]
+// ----- angular-template/interactive-supports-focus -----
+type AngularTemplateInteractiveSupportsFocus = []|[{
+  allowList?: string[]
+}]
+// ----- angular-template/label-has-associated-control -----
+type AngularTemplateLabelHasAssociatedControl = []|[{
+  checkIds?: boolean
+  controlComponents?: string[]
+  labelComponents?: {
+    inputs?: string[]
+    selector: string
+  }[]
+}]
+// ----- angular-template/no-call-expression -----
+type AngularTemplateNoCallExpression = []|[{
+  allowList?: string[]
+  allowPrefix?: string
+  allowSuffix?: string
+}]
+// ----- angular-template/no-duplicate-attributes -----
+type AngularTemplateNoDuplicateAttributes = []|[{
+  
+  allowTwoWayDataBinding?: boolean
+  
+  allowStylePrecedenceDuplicates?: boolean
+  
+  ignore?: string[]
+}]
+// ----- angular-template/no-inline-styles -----
+type AngularTemplateNoInlineStyles = []|[{
+  
+  allowNgStyle?: (boolean | "dynamic")
+  
+  allowBindToStyle?: (boolean | "dynamic")
+}]
+// ----- angular-template/no-interpolation-in-attributes -----
+type AngularTemplateNoInterpolationInAttributes = []|[{
+  
+  allowSubstringInterpolation?: boolean
+}]
+// ----- angular-template/prefer-built-in-pipes -----
+type AngularTemplatePreferBuiltInPipes = []|[{
+  
+  disallowList?: string[]
+  
+  allowInOutputHandlers?: boolean
+}]
+// ----- angular-template/prefer-contextual-for-variables -----
+type AngularTemplatePreferContextualForVariables = []|[{
+  allowedAliases?: {
+    
+    $count?: string[]
+    
+    $index?: string[]
+    
+    $first?: string[]
+    
+    $last?: string[]
+    
+    $even?: string[]
+    
+    $odd?: string[]
+  }
+}]
+// ----- angular-template/prefer-static-string-properties -----
+type AngularTemplatePreferStaticStringProperties = []|[{
+  
+  ignore?: string[]
+}]
+// ----- angular-template/prefer-style-binding -----
+type AngularTemplatePreferStyleBinding = []|[{
+  
+  bindUnits?: boolean
+}]
+// ----- angular-template/use-track-by-function -----
+type AngularTemplateUseTrackByFunction = []|[{
+  alias?: string[]
+}]
+// ----- angular/component-class-suffix -----
+type AngularComponentClassSuffix = []|[{
+  suffixes?: string[]
+}]
+// ----- angular/component-max-inline-declarations -----
+type AngularComponentMaxInlineDeclarations = []|[{
+  template?: number
+  styles?: number
+  animations?: number
+}]
+// ----- angular/component-selector -----
+type AngularComponentSelector = []|[({
+  type: (string | ("element" | "attribute")[])
+  prefix?: (string | string[])
+  style: ("camelCase" | "kebab-case")
+} | [{
+  type: ("element" | "attribute")
+  prefix?: (string | string[])
+  style: ("camelCase" | "kebab-case")
+}]|[{
+  type: ("element" | "attribute")
+  prefix?: (string | string[])
+  style: ("camelCase" | "kebab-case")
+}, {
+  type: ("element" | "attribute")
+  prefix?: (string | string[])
+  style: ("camelCase" | "kebab-case")
+}])]
+// ----- angular/consistent-component-styles -----
+type AngularConsistentComponentStyles = []|[("array" | "string")]
+// ----- angular/directive-class-suffix -----
+type AngularDirectiveClassSuffix = []|[{
+  suffixes?: string[]
+}]
+// ----- angular/directive-selector -----
+type AngularDirectiveSelector = []|[({
+  type: (string | ("element" | "attribute")[])
+  prefix?: (string | string[])
+  style: ("camelCase" | "kebab-case")
+} | [{
+  type: ("element" | "attribute")
+  prefix?: (string | string[])
+  style: ("camelCase" | "kebab-case")
+}]|[{
+  type: ("element" | "attribute")
+  prefix?: (string | string[])
+  style: ("camelCase" | "kebab-case")
+}, {
+  type: ("element" | "attribute")
+  prefix?: (string | string[])
+  style: ("camelCase" | "kebab-case")
+}])]
+// ----- angular/inject-at-top -----
+type AngularInjectAtTop = []|[{
+  
+  additionalInjectFunctions?: string[]
+}]
+// ----- angular/no-experimental -----
+type AngularNoExperimental = []|[{
+  
+  ignorePackages?: string[]
+}]
+// ----- angular/no-global-document -----
+type AngularNoGlobalDocument = []|[{
+  
+  checkServices?: boolean
+}]
+// ----- angular/no-input-prefix -----
+type AngularNoInputPrefix = []|[{
+  prefixes?: string[]
+}]
+// ----- angular/no-input-rename -----
+type AngularNoInputRename = []|[{
+  
+  allowedNames?: string[]
+}]
+// ----- angular/pipe-prefix -----
+type AngularPipePrefix = []|[{
+  prefixes?: string[]
+}]
+// ----- angular/prefer-on-push-component-change-detection -----
+type AngularPreferOnPushComponentChangeDetection = []|[{
+  
+  allowExplicitOnPush?: boolean
+}]
+// ----- angular/prefer-signal-model -----
+type AngularPreferSignalModel = []|[{
+  useTypeChecking?: boolean
+}]
+// ----- angular/prefer-signals -----
+type AngularPreferSignals = []|[{
+  preferReadonlySignalProperties?: boolean
+  preferInputSignals?: boolean
+  preferQuerySignals?: boolean
+  useTypeChecking?: boolean
+  additionalSignalCreationFunctions?: string[]
+}]
+// ----- angular/prefer-standalone -----
+type AngularPreferStandalone = []|[{
+  
+  allowExplicitStandalone?: boolean
+}]
+// ----- angular/reactive-context-must-read-signal -----
+type AngularReactiveContextMustReadSignal = []|[{
+  
+  checkResources?: boolean
+  
+  followLocalCalls?: boolean
+}]
+// ----- angular/require-localize-metadata -----
+type AngularRequireLocalizeMetadata = []|[{
+  requireDescription?: boolean
+  requireMeaning?: boolean
+  requireCustomId?: (boolean | string)
+}]
+// ----- angular/sort-keys-in-type-decorator -----
+type AngularSortKeysInTypeDecorator = []|[{
+  Component?: string[]
+  Directive?: string[]
+  Injectable?: string[]
+  NgModule?: string[]
+  Pipe?: string[]
+  allowUnconfiguredProperties?: boolean
+}]
+// ----- angular/use-injectable-provided-in -----
+type AngularUseInjectableProvidedIn = []|[{
+  ignoreClassNamePattern?: string
+  allowProvidedInNull?: boolean
+}]
 // ----- antfu/consistent-chaining -----
 type AntfuConsistentChaining = []|[{
   
@@ -12888,6 +13632,8 @@ type JsdocCheckLineAlignment = []|[("always" | "never" | "any")]|[("always" | "n
 // ----- jsdoc/check-param-names -----
 type JsdocCheckParamNames = []|[{
   
+  allowCommentedOutParams?: boolean
+  
   allowExtraTrailingParamDocs?: boolean
   
   badParamNames?: boolean
@@ -12904,6 +13650,8 @@ type JsdocCheckParamNames = []|[{
   
   disableMissingParamChecks?: boolean
   
+  disallowedRootTypes?: string[]
+  
   duplicateParams?: boolean
   
   enableFixer?: boolean
@@ -12914,6 +13662,8 @@ type JsdocCheckParamNames = []|[{
 }]
 // ----- jsdoc/check-property-names -----
 type JsdocCheckPropertyNames = []|[{
+  
+  disallowedRootTypes?: string[]
   
   enableFixer?: boolean
 }]
@@ -26769,4 +27519,4 @@ type Yoda = []|[("always" | "never")]|[("always" | "never"), {
   onlyEquality?: boolean
 }]
 // Names of all the configs
-export type ConfigNames = 'vinicunca/gitignore' | 'vinicunca/ignores' | 'vinicunca/javascript/setup' | 'vinicunca/javascript/rules' | 'vinicunca/eslint-comments/rules' | 'vinicunca/command/rules' | 'vinicunca/perfectionist/rules' | 'vinicunca/node/rules' | 'vinicunca/jsdoc/setup' | 'vinicunca/jsdoc/rules' | 'vinicunca/imports/rules' | 'vinicunca/e18e/rules' | 'vinicunca/unicorn/setup' | 'vinicunca/unicorn/rules' | 'vinicunca/jsx/setup' | 'vinicunca/typescript/setup' | 'vinicunca/typescript/parser' | 'vinicunca/typescript/type-aware-parser' | 'vinicunca/typescript/rules' | 'vinicunca/typescript/rules-type-aware' | 'vinicunca/typescript/erasable-syntax-only' | 'vinicunca/antislop/setup' | 'vinicunca/antislop/rules/javascript' | 'vinicunca/stylistic/rules' | 'vinicunca/regexp/rules' | 'vinicunca/test/setup' | 'vinicunca/test/rules' | 'vinicunca/vue/setup' | 'vinicunca/vue/rules' | 'vinicunca/react/setup' | 'vinicunca/react/rules' | 'vinicunca/react/typescript' | 'vinicunca/react/type-aware-rules' | 'vinicunca/nextjs/setup' | 'vinicunca/nextjs/rules' | 'vinicunca/solid/setup' | 'vinicunca/solid/rules' | 'vinicunca/svelte/setup' | 'vinicunca/svelte/rules' | 'vinicunca/unocss' | 'vinicunca/astro/setup' | 'vinicunca/astro/rules' | 'vinicunca/jsonc/setup' | 'vinicunca/jsonc/rules' | 'vinicunca/sort/package-json' | 'vinicunca/sort/tsconfig' | 'vinicunca/pnpm/package-json' | 'vinicunca/pnpm/pnpm-workspace-yaml' | 'vinicunca/pnpm/pnpm-workspace-yaml-stylistic' | 'vinicunca/pnpm/pnpm-workspace-yaml-sort' | 'vinicunca/yaml/setup' | 'vinicunca/yaml/rules' | 'vinicunca/toml/setup' | 'vinicunca/toml/rules' | 'vinicunca/markdown/setup' | 'vinicunca/markdown/processor' | 'vinicunca/markdown/parser' | 'vinicunca/markdown/rules' | 'vinicunca/markdown/disables/markdown' | 'vinicunca/markdown/disables' | 'vinicunca/formatter/setup' | 'vinicunca/formatter/css' | 'vinicunca/formatter/scss' | 'vinicunca/formatter/less' | 'vinicunca/formatter/html' | 'vinicunca/formatter/xml' | 'vinicunca/formatter/svg' | 'vinicunca/formatter/markdown' | 'vinicunca/formatter/astro' | 'vinicunca/formatter/astro/disables' | 'vinicunca/formatter/graphql' | 'vinicunca/disables/scripts' | 'vinicunca/disables/cli' | 'vinicunca/disables/bin' | 'vinicunca/disables/dts' | 'vinicunca/disables/cjs' | 'vinicunca/disables/config-files'
+export type ConfigNames = 'vinicunca/gitignore' | 'vinicunca/ignores' | 'vinicunca/javascript/setup' | 'vinicunca/javascript/rules' | 'vinicunca/eslint-comments/rules' | 'vinicunca/command/rules' | 'vinicunca/perfectionist/rules' | 'vinicunca/node/rules' | 'vinicunca/jsdoc/setup' | 'vinicunca/jsdoc/rules' | 'vinicunca/imports/rules' | 'vinicunca/e18e/rules' | 'vinicunca/unicorn/setup' | 'vinicunca/unicorn/rules' | 'vinicunca/jsx/setup' | 'vinicunca/typescript/setup' | 'vinicunca/typescript/parser' | 'vinicunca/typescript/type-aware-parser' | 'vinicunca/typescript/rules' | 'vinicunca/typescript/rules-type-aware' | 'vinicunca/typescript/erasable-syntax-only' | 'vinicunca/antislop/setup' | 'vinicunca/antislop/rules/universal' | 'vinicunca/antislop/rules/javascript' | 'vinicunca/stylistic/rules' | 'vinicunca/regexp/rules' | 'vinicunca/test/setup' | 'vinicunca/test/rules' | 'vinicunca/vue/setup' | 'vinicunca/vue/rules' | 'vinicunca/react/setup' | 'vinicunca/react/rules' | 'vinicunca/react/typescript' | 'vinicunca/react/type-aware-rules' | 'vinicunca/nextjs/setup' | 'vinicunca/nextjs/rules' | 'vinicunca/solid/setup' | 'vinicunca/solid/rules' | 'vinicunca/svelte/setup' | 'vinicunca/svelte/rules' | 'vinicunca/unocss' | 'vinicunca/astro/setup' | 'vinicunca/astro/rules' | 'vinicunca/jsonc/setup' | 'vinicunca/jsonc/rules' | 'vinicunca/sort/package-json' | 'vinicunca/sort/tsconfig' | 'vinicunca/pnpm/package-json' | 'vinicunca/pnpm/pnpm-workspace-yaml' | 'vinicunca/pnpm/pnpm-workspace-yaml-stylistic' | 'vinicunca/pnpm/pnpm-workspace-yaml-sort' | 'vinicunca/yaml/setup' | 'vinicunca/yaml/rules' | 'vinicunca/toml/setup' | 'vinicunca/toml/rules' | 'vinicunca/markdown/setup' | 'vinicunca/markdown/processor' | 'vinicunca/markdown/parser' | 'vinicunca/markdown/rules' | 'vinicunca/markdown/disables/markdown' | 'vinicunca/markdown/disables' | 'vinicunca/formatter/setup' | 'vinicunca/formatter/css' | 'vinicunca/formatter/scss' | 'vinicunca/formatter/less' | 'vinicunca/formatter/html' | 'vinicunca/formatter/xml' | 'vinicunca/formatter/svg' | 'vinicunca/formatter/markdown' | 'vinicunca/formatter/astro' | 'vinicunca/formatter/astro/disables' | 'vinicunca/formatter/graphql' | 'vinicunca/angular/setup' | 'vinicunca/angular/rules/ts' | 'vinicunca/angular/rules/template' | 'vinicunca/disables/scripts' | 'vinicunca/disables/cli' | 'vinicunca/disables/bin' | 'vinicunca/disables/dts' | 'vinicunca/disables/cjs' | 'vinicunca/disables/config-files'

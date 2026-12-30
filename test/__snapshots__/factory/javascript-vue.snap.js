@@ -308,11 +308,24 @@
     ],
   },
   {
+    "ignores": [
+      "**/*.md/**",
+      "**/*.vue/**",
+      "**/*.astro/*.ts",
+      "**/*.?([cm])ts/*.html",
+    ],
+    "name": "vinicunca/antislop/rules/universal",
+    "rules": [
+      "slop/no-em-dash",
+    ],
+  },
+  {
     "files": [
       "**/*.?([cm])[jt]s?(x)",
     ],
     "name": "vinicunca/antislop/rules/javascript",
     "rules": [
+      "slop/max-comment-length",
       "slop/no-chained-type-assertions",
       "slop/no-jargon",
       "slop/no-trivial-functions",

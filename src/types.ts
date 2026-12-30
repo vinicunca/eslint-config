@@ -528,6 +528,18 @@ export interface OptionsConfig extends OptionsComponentExts, OptionsProjectType 
   astro?: boolean | OptionsOverrides;
 
   /**
+   * Enable Angular support.
+   *
+   * Requires installing:
+   * - `@angular-eslint/eslint-plugin`
+   * - `@angular-eslint/eslint-plugin-template`
+   * - `@angular-eslint/template-parser`
+   *
+   * @default false
+   */
+  angular?: boolean | OptionsOverrides;
+
+  /**
    * Enable anti-slop rules, guarding against low-value code patterns
    * commonly introduced by AI agents.
    *

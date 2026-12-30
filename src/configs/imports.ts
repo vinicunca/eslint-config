@@ -24,16 +24,16 @@ export async function imports(
         'antfu/no-import-dist': ERROR,
         'antfu/no-import-node-modules-by-path': ERROR,
 
-        'import/consistent-type-specifier-style': ['error', 'top-level'],
-        'import/first': 'error',
-        'import/no-duplicates': 'error',
-        'import/no-mutable-exports': 'error',
-        'import/no-named-default': 'error',
+        'import/consistent-type-specifier-style': [ERROR, 'top-level'],
+        'import/first': ERROR,
+        'import/no-duplicates': ERROR,
+        'import/no-mutable-exports': ERROR,
+        'import/no-named-default': ERROR,
 
         ...stylistic
           ? {
               'import/newline-after-import': [
-                'error',
+                ERROR,
                 { count: 1 },
               ],
             }

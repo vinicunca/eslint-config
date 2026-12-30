@@ -1,7 +1,7 @@
 import type { OptionsAntislop, OptionsHasTypeScript, TypedFlatConfigItem } from '../types';
 
 import { ERROR } from '../flags';
-import { GLOB_SRC } from '../globs';
+import { GLOB_ASTRO_TS, GLOB_MARKDOWN, GLOB_SRC, GLOB_TS, GLOB_VUE } from '../globs';
 import { interopDefault } from '../utils';
 
 export async function antislop(
@@ -43,12 +43,32 @@ export async function antislop(
           }
         : {},
     },
+    // `no-em-dash` supports any language, so omit `files` and let it run on
+    // every configured language while ignoring virtual sub-files emitted by
+    // processors (whose text is already scanned as part of the host file)
+    ...slop
+      ? [
+          {
+            ignores: [
+              `${GLOB_MARKDOWN}/**`,
+              `${GLOB_VUE}/**`,
+              GLOB_ASTRO_TS,
+              `${GLOB_TS}/*.html`,
+            ],
+            name: 'vinicunca/antislop/rules/universal',
+            rules: {
+              'slop/no-em-dash': ERROR,
+            },
+          } as TypedFlatConfigItem,
+        ]
+      : [],
     {
       files: [GLOB_SRC],
       name: 'vinicunca/antislop/rules/javascript',
       rules: {
         ...slop
           ? {
+              'slop/max-comment-length': ERROR,
               'slop/no-chained-type-assertions': ERROR,
               'slop/no-jargon': ERROR,
               'slop/no-trivial-functions': ERROR,

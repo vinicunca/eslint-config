@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { x } from 'tinyexec';
 import { glob } from 'tinyglobby';
 import { afterAll, beforeAll, it } from 'vitest';
+import { ERROR, OFF } from '../src/flags';
 
 const isWindows = process.platform === 'win32';
 const timeout = isWindows ? 300_000 : 60_000;
@@ -55,7 +56,7 @@ runWithConfig(
   },
   {
     rules: {
-      'style/no-mixed-spaces-and-tabs': 'off',
+      'style/no-mixed-spaces-and-tabs': OFF,
     },
   },
 );
@@ -67,7 +68,7 @@ runWithConfig(
   },
   {
     rules: {
-      'ts/consistent-type-definitions': ['error', 'type'],
+      'ts/consistent-type-definitions': [ERROR, 'type'],
     },
   },
 );
@@ -81,12 +82,11 @@ runWithConfig(
   },
   {
     rules: {
-      'ts/no-unsafe-return': ['off'],
+      'ts/no-unsafe-return': [OFF],
     },
   },
 );
 
-// https://github.com/antfu/eslint-config/issues/618
 runWithConfig(
   'ts-strict-with-react',
   {
@@ -97,7 +97,7 @@ runWithConfig(
   },
   {
     rules: {
-      'ts/no-unsafe-return': ['off'],
+      'ts/no-unsafe-return': [OFF],
     },
   },
 );
