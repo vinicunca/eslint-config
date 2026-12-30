@@ -2,7 +2,7 @@ import type { OptionsComponentExts, OptionsFiles, OptionsMarkdown, TypedFlatConf
 
 import { mergeProcessors, processorPassThrough } from 'eslint-merge-processors';
 
-import { OFF } from '../flags';
+import { ERROR, OFF } from '../flags';
 import { GLOB_MARKDOWN, GLOB_MARKDOWN_CODE, GLOB_MARKDOWN_IN_MARKDOWN } from '../globs';
 import { interopDefault } from '../utils';
 
@@ -56,6 +56,11 @@ export async function markdown(
         ...markdown.configs.recommended.at(0)?.rules,
         // https://github.com/eslint/markdown/issues/294
         'markdown/no-missing-label-refs': OFF,
+        ...gfm
+          ? {
+              'markdown/table-column-count': ERROR,
+            }
+          : {},
         ...overridesMarkdown,
       },
     },

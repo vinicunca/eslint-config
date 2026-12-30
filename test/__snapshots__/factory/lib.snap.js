@@ -1074,6 +1074,7 @@
       "markdown/no-space-in-emphasis",
       "markdown/no-unused-definitions",
       "markdown/require-alt-text",
+      "markdown/table-column-count",
     ],
   },
   {
