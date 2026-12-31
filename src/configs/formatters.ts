@@ -3,7 +3,7 @@ import type { VendoredPrettierOptions, VendoredPrettierRuleOptions } from '../ve
 
 import { isPackageExists } from 'local-pkg';
 import { ERROR, OFF } from '../flags';
-import { GLOB_ASTRO, GLOB_ASTRO_TS, GLOB_CSS, GLOB_GRAPHQL, GLOB_HTML, GLOB_LESS, GLOB_MARKDOWN, GLOB_POSTCSS, GLOB_SCSS, GLOB_SVG, GLOB_XML } from '../globs';
+import { GLOB_ASTRO, GLOB_ASTRO_TS, GLOB_CSS, GLOB_GRAPHQL, GLOB_HTML, GLOB_LESS, GLOB_MARKDOWN, GLOB_MDX, GLOB_POSTCSS, GLOB_SCSS, GLOB_SVG, GLOB_XML } from '../globs';
 import { ensurePackages, interopDefault, isPackageInScope, parserPlain } from '../utils';
 import { STYLISTIC_CONFIG_DEFAULTS } from './stylistic';
 
@@ -139,6 +139,25 @@ function buildMarkdownConfigs(
             plugins: [
               'prettier-plugin-slidev',
             ],
+          }),
+        ],
+      },
+    });
+  }
+
+  if (formater === 'prettier') {
+    configs.push({
+      files: [GLOB_MDX],
+      languageOptions: {
+        parser: parserPlain,
+      },
+      name: 'vinicunca/formatter/mdx',
+      rules: {
+        'format/prettier': [
+          'error',
+          mergePrettierOptions(prettierOptions, {
+            embeddedLanguageFormatting: 'off',
+            parser: 'mdx',
           }),
         ],
       },

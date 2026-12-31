@@ -20,6 +20,7 @@ import {
   jsonc,
   jsx,
   markdown,
+  mdx,
   nextjs,
   node,
   perfectionist,
@@ -97,6 +98,7 @@ export function vinicuncaESLint(
     imports: enableImports = true,
     jsdoc: enableJsdoc = true,
     jsx: enableJsx = true,
+    mdx: enableMdx = false,
     nextjs: enableNextjs = false,
     node: enableNode = true,
     perfectionist: enablePerfectionist = true,
@@ -414,6 +416,15 @@ export function vinicuncaESLint(
           ? {}
           : stylisticOptions,
       ),
+    );
+  }
+
+  if (enableMdx) {
+    configs.push(
+      mdx({
+        componentExts,
+        overrides: getOverrides(options, 'mdx'),
+      }),
     );
   }
 

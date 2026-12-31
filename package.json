@@ -74,6 +74,7 @@
     "eslint": "^10.0.0",
     "eslint-plugin-astro": "^1.2.0",
     "eslint-plugin-jsx-a11y": ">=6.10.2",
+    "eslint-plugin-mdx": "^3.10.2",
     "eslint-plugin-react-refresh": "^0.5.0",
     "eslint-plugin-solid": "^0.14.3",
     "eslint-plugin-svelte": ">=2.35.1",
@@ -108,6 +109,9 @@
       "optional": true
     },
     "eslint-plugin-jsx-a11y": {
+      "optional": true
+    },
+    "eslint-plugin-mdx": {
       "optional": true
     },
     "eslint-plugin-react-refresh": {
@@ -191,6 +195,7 @@
     "eslint-plugin-astro": "catalog:peer",
     "eslint-plugin-erasable-syntax-only": "catalog:peer",
     "eslint-plugin-jsx-a11y": "catalog:peer",
+    "eslint-plugin-mdx": "catalog:peer",
     "eslint-plugin-react-refresh": "catalog:peer",
     "eslint-plugin-solid": "catalog:peer",
     "eslint-plugin-svelte": "catalog:peer",

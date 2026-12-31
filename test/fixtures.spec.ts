@@ -35,6 +35,7 @@ runWithConfig('all', {
   vue: true,
   svelte: true,
   astro: true,
+  mdx: true,
 });
 
 runWithConfig('no-style', {
@@ -108,6 +109,7 @@ runWithConfig(
     typescript: true,
     vue: true,
     astro: true,
+    mdx: true,
     formatters: true,
   },
 );

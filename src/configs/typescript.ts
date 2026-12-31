@@ -14,7 +14,7 @@ import type {
 import process from 'node:process';
 
 import { ERROR, OFF } from '../flags';
-import { GLOB_ASTRO_TS, GLOB_MARKDOWN, GLOB_TS, GLOB_TSX } from '../globs';
+import { GLOB_ASTRO_TS, GLOB_MARKDOWN, GLOB_MDX, GLOB_TS, GLOB_TSX } from '../globs';
 import { pluginAntfu } from '../plugins';
 import { interopDefault, renameRules } from '../utils';
 
@@ -40,6 +40,7 @@ export async function typescript(
 
   const ignoresTypeAware = options.ignoresTypeAware ?? [
     `${GLOB_MARKDOWN}/**`,
+    `${GLOB_MDX}/**`,
     GLOB_ASTRO_TS,
   ];
 

@@ -368,6 +368,7 @@
     ],
     "ignores": [
       "**/*.md/**",
+      "**/*.mdx/**",
       "**/*.astro/*.ts",
     ],
     "languageOptions": {
@@ -468,6 +469,7 @@
     ],
     "ignores": [
       "**/*.md/**",
+      "**/*.mdx/**",
       "**/*.astro/*.ts",
     ],
     "name": "vinicunca/typescript/rules-type-aware",
@@ -1071,6 +1073,7 @@
     ],
     "ignores": [
       "**/*.md/**",
+      "**/*.mdx/**",
       "**/*.astro/*.ts",
     ],
     "name": "vinicunca/react/type-aware-rules",
@@ -1518,7 +1521,7 @@
     ],
     "name": "vinicunca/markdown/rules",
     "rules": [
-      "markdown/fenced-code-language",
+      "- markdown/fenced-code-language",
       "markdown/heading-increment",
       "markdown/no-duplicate-definitions",
       "markdown/no-empty-definitions",
@@ -1567,22 +1570,29 @@
         },
       },
     },
-    "name": "vinicunca/markdown/disables",
+    "name": "vinicunca/markdown/disables/code",
     "rules": [
+      "- antfu/no-top-level-await",
       "- e18e/prefer-static-regex",
       "- no-alert",
       "- no-console",
+      "- no-labels",
+      "- no-lone-blocks",
+      "- no-restricted-syntax",
       "- no-undef",
       "- no-unused-expressions",
+      "- no-unused-labels",
       "- no-unused-vars",
       "- node/prefer-global/process",
       "- style/comma-dangle",
       "- style/eol-last",
       "- style/padding-line-between-statements",
       "- ts/consistent-type-imports",
+      "- ts/explicit-function-return-type",
       "- ts/no-namespace",
       "- ts/no-redeclare",
       "- ts/no-require-imports",
+      "- ts/no-unused-expressions",
       "- ts/no-unused-vars",
       "- ts/no-use-before-define",
       "- unicode-bom",
@@ -1678,6 +1688,18 @@
       "parser": "parser-plain",
     },
     "name": "vinicunca/formatter/markdown",
+    "rules": [
+      "format/prettier",
+    ],
+  },
+  {
+    "files": [
+      "**/*.mdx",
+    ],
+    "languageOptions": {
+      "parser": "parser-plain",
+    },
+    "name": "vinicunca/formatter/mdx",
     "rules": [
       "format/prettier",
     ],
@@ -1813,6 +1835,74 @@
     "name": "vinicunca/formatter/graphql",
     "rules": [
       "format/prettier",
+    ],
+  },
+  {
+    "name": "vinicunca/mdx/setup",
+    "plugins": [
+      "mdx",
+    ],
+  },
+  {
+    "files": [
+      "**/*.mdx",
+    ],
+    "languageOptions": {
+      "parser": "eslint-mdx",
+      "parserOptions": {
+        "ecmaFeatures": {
+          "jsx": true,
+        },
+      },
+    },
+    "name": "vinicunca/mdx/rules",
+    "processor": "mdx/remark",
+    "rules": [
+      "mdx/remark",
+      "no-unused-expressions",
+      "- style/semi",
+    ],
+  },
+  {
+    "files": [
+      "**/*.mdx/**/*.?([cm])[jt]s?(x)",
+      "**/*.mdx/**/*.vue",
+    ],
+    "languageOptions": {
+      "parserOptions": {
+        "ecmaFeatures": {
+          "impliedStrict": true,
+        },
+      },
+    },
+    "name": "vinicunca/mdx/disables/code",
+    "rules": [
+      "- antfu/no-top-level-await",
+      "- e18e/prefer-static-regex",
+      "- no-alert",
+      "- no-console",
+      "- no-labels",
+      "- no-lone-blocks",
+      "- no-restricted-syntax",
+      "- no-undef",
+      "- no-unused-expressions",
+      "- no-unused-labels",
+      "- no-unused-vars",
+      "- node/prefer-global/process",
+      "- style/comma-dangle",
+      "- style/eol-last",
+      "- style/padding-line-between-statements",
+      "- ts/consistent-type-imports",
+      "- ts/explicit-function-return-type",
+      "- ts/no-namespace",
+      "- ts/no-redeclare",
+      "- ts/no-require-imports",
+      "- ts/no-unused-expressions",
+      "- ts/no-unused-vars",
+      "- ts/no-use-before-define",
+      "- unicode-bom",
+      "- unused-imports/no-unused-imports",
+      "- unused-imports/no-unused-vars",
     ],
   },
   {

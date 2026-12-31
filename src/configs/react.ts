@@ -3,7 +3,7 @@ import type { OptionsFiles, OptionsReact, OptionsTypeScriptParserOptions, Option
 import { isPackageExists } from 'local-pkg';
 
 import { ERROR, OFF } from '../flags';
-import { GLOB_ASTRO_TS, GLOB_MARKDOWN, GLOB_SRC, GLOB_TS, GLOB_TSX } from '../globs';
+import { GLOB_ASTRO_TS, GLOB_MARKDOWN, GLOB_MDX, GLOB_SRC, GLOB_TS, GLOB_TSX } from '../globs';
 import { ensurePackages, interopDefault } from '../utils';
 
 // react refresh
@@ -37,6 +37,7 @@ export async function react(
     filesTypeAware = [GLOB_TS, GLOB_TSX],
     ignoresTypeAware = [
       `${GLOB_MARKDOWN}/**`,
+      `${GLOB_MDX}/**`,
       GLOB_ASTRO_TS,
     ],
     overrides = {},

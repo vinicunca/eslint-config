@@ -1,10 +1,70 @@
 import type { OptionsComponentExts, OptionsFiles, OptionsMarkdown, TypedFlatConfigItem } from '../types';
 
 import { mergeProcessors, processorPassThrough } from 'eslint-merge-processors';
-
-import { ERROR, OFF } from '../flags';
+import { OFF } from '../flags';
 import { GLOB_MARKDOWN, GLOB_MARKDOWN_CODE, GLOB_MARKDOWN_IN_MARKDOWN } from '../globs';
 import { interopDefault } from '../utils';
+
+export function createMarkdownCodeBlocksConfig(options: {
+  files: Array<string>;
+  name: string;
+  overrides?: TypedFlatConfigItem['rules'];
+}): TypedFlatConfigItem {
+  const {
+    files,
+    name,
+    overrides = {},
+  } = options;
+
+  return {
+    files,
+    languageOptions: {
+      parserOptions: {
+        ecmaFeatures: {
+          impliedStrict: true,
+        },
+      },
+    },
+    name,
+    rules: {
+      'antfu/no-top-level-await': OFF,
+
+      'e18e/prefer-static-regex': OFF,
+
+      'no-alert': OFF,
+      'no-console': OFF,
+      'no-labels': OFF,
+      'no-lone-blocks': OFF,
+      'no-restricted-syntax': OFF,
+      'no-undef': OFF,
+      'no-unused-expressions': OFF,
+      'no-unused-labels': OFF,
+
+      'no-unused-vars': OFF,
+
+      'node/prefer-global/process': OFF,
+
+      'style/comma-dangle': OFF,
+      'style/eol-last': OFF,
+      'style/padding-line-between-statements': OFF,
+
+      'ts/consistent-type-imports': OFF,
+      'ts/explicit-function-return-type': OFF,
+      'ts/no-namespace': OFF,
+      'ts/no-redeclare': OFF,
+      'ts/no-require-imports': OFF,
+      'ts/no-unused-expressions': OFF,
+      'ts/no-unused-vars': OFF,
+      'ts/no-use-before-define': OFF,
+
+      'unicode-bom': OFF,
+      'unused-imports/no-unused-imports': OFF,
+      'unused-imports/no-unused-vars': OFF,
+
+      ...overrides,
+    },
+  };
+}
 
 export async function markdown(
   options: OptionsFiles & OptionsComponentExts & OptionsMarkdown = {},
@@ -22,12 +82,10 @@ export async function markdown(
   return [
     {
       name: 'vinicunca/markdown/setup',
-
       plugins: {
         markdown,
       },
     },
-
     {
       files,
       ignores: [GLOB_MARKDOWN_IN_MARKDOWN],
@@ -42,29 +100,27 @@ export async function markdown(
         processorPassThrough,
       ]),
     },
-
     {
       files,
       language: gfm ? 'markdown/gfm' : 'markdown/commonmark',
       name: 'vinicunca/markdown/parser',
     },
-
     {
       files,
       name: 'vinicunca/markdown/rules',
       rules: {
         ...markdown.configs.recommended.at(0)?.rules,
-        // https://github.com/eslint/markdown/issues/294
+        'markdown/fenced-code-language': OFF,
+        /** https://github.com/eslint/markdown/issues/294 */
         'markdown/no-missing-label-refs': OFF,
         ...gfm
           ? {
-              'markdown/table-column-count': ERROR,
+              'markdown/table-column-count': 'error',
             }
           : {},
         ...overridesMarkdown,
       },
     },
-
     {
       files,
       name: 'vinicunca/markdown/disables/markdown',
@@ -82,53 +138,13 @@ export async function markdown(
         'style/spaced-comment': OFF,
       },
     },
-
-    {
+    createMarkdownCodeBlocksConfig({
       files: [
         GLOB_MARKDOWN_CODE,
         ...componentExts.map((ext) => `${GLOB_MARKDOWN}/**/*.${ext}`),
       ],
-
-      languageOptions: {
-        parserOptions: {
-          ecmaFeatures: {
-            impliedStrict: true,
-          },
-        },
-      },
-
-      name: 'vinicunca/markdown/disables',
-
-      rules: {
-        'e18e/prefer-static-regex': OFF,
-
-        'no-alert': OFF,
-        'no-console': OFF,
-        'no-undef': OFF,
-        'no-unused-expressions': OFF,
-        'no-unused-vars': OFF,
-
-        'node/prefer-global/process': OFF,
-
-        'style/comma-dangle': OFF,
-        'style/eol-last': OFF,
-
-        'style/padding-line-between-statements': OFF,
-
-        'ts/consistent-type-imports': OFF,
-        'ts/no-namespace': OFF,
-        'ts/no-redeclare': OFF,
-        'ts/no-require-imports': OFF,
-        'ts/no-unused-vars': OFF,
-        'ts/no-use-before-define': OFF,
-
-        'unicode-bom': OFF,
-
-        'unused-imports/no-unused-imports': OFF,
-        'unused-imports/no-unused-vars': OFF,
-
-        ...overrides,
-      },
-    },
+      name: 'vinicunca/markdown/disables/code',
+      overrides,
+    }),
   ];
 }

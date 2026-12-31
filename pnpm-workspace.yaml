@@ -67,6 +67,7 @@ catalogs:
     eslint-plugin-astro: ^3.2.3
     eslint-plugin-erasable-syntax-only: ^0.8.0
     eslint-plugin-jsx-a11y: ^6.10.2
+    eslint-plugin-mdx: ^3.10.2
     eslint-plugin-react-refresh: ^0.5.8
     eslint-plugin-solid: ^0.20.1
     eslint-plugin-svelte: ^3.24.1

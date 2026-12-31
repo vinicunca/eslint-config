@@ -2375,6 +2375,206 @@ export interface RuleOptions {
    */
   'max-statements-per-line'?: Linter.RuleEntry<MaxStatementsPerLine>
   /**
+   * Enforce blockquote indentation
+   */
+  'mdx/blockquote-indentation'?: Linter.RuleEntry<MdxBlockquoteIndentation>
+  /**
+   * Enforce checkbox character style
+   */
+  'mdx/checkbox-character-style'?: Linter.RuleEntry<MdxCheckboxCharacterStyle>
+  /**
+   * Enforce code block style
+   */
+  'mdx/code-block-style'?: Linter.RuleEntry<MdxCodeBlockStyle>
+  /**
+   * Enforce lowercase definition labels
+   */
+  'mdx/definition-case'?: Linter.RuleEntry<MdxDefinitionCase>
+  /**
+   * Enforce spacing in definition labels
+   */
+  'mdx/definition-spacing'?: Linter.RuleEntry<MdxDefinitionSpacing>
+  /**
+   * Enforce a consistent emphasis marker
+   */
+  'mdx/emphasis-marker'?: Linter.RuleEntry<MdxEmphasisMarker>
+  /**
+   * Enforce fenced code language flags
+   */
+  'mdx/fenced-code-flag'?: Linter.RuleEntry<MdxFencedCodeFlag>
+  /**
+   * Enforce a consistent fenced code marker
+   */
+  'mdx/fenced-code-marker'?: Linter.RuleEntry<MdxFencedCodeMarker>
+  /**
+   * Require definitions at the end
+   */
+  'mdx/final-definition'?: Linter.RuleEntry<MdxFinalDefinition>
+  /**
+   * Require a final newline
+   */
+  'mdx/final-newline'?: Linter.RuleEntry<MdxFinalNewline>
+  /**
+   * Enforce hard break spaces
+   */
+  'mdx/hard-break-spaces'?: Linter.RuleEntry<MdxHardBreakSpaces>
+  /**
+   * Warn when heading ranks increment by more than one
+   */
+  'mdx/heading-increment'?: Linter.RuleEntry<MdxHeadingIncrement>
+  /**
+   * Enforce a heading style
+   */
+  'mdx/heading-style'?: Linter.RuleEntry<MdxHeadingStyle>
+  /**
+   * Enforce a consistent link title style
+   */
+  'mdx/link-title-style'?: Linter.RuleEntry<MdxLinkTitleStyle>
+  /**
+   * Disallow indented list bullets
+   */
+  'mdx/list-item-bullet-indent'?: Linter.RuleEntry<MdxListItemBulletIndent>
+  /**
+   * Enforce list item content indentation
+   */
+  'mdx/list-item-content-indent'?: Linter.RuleEntry<MdxListItemContentIndent>
+  /**
+   * Enforce list item indentation
+   */
+  'mdx/list-item-indent'?: Linter.RuleEntry<MdxListItemIndent>
+  /**
+   * Enforce list item spacing
+   */
+  'mdx/list-item-spacing'?: Linter.RuleEntry<MdxListItemSpacing>
+  /**
+   * Enforce a maximum heading length
+   */
+  'mdx/maximum-heading-length'?: Linter.RuleEntry<MdxMaximumHeadingLength>
+  /**
+   * Enforce maximum line length
+   */
+  'mdx/maximum-line-length'?: Linter.RuleEntry<MdxMaximumLineLength>
+  /**
+   * Disallow blockquotes without markers
+   */
+  'mdx/no-blockquote-without-marker'?: Linter.RuleEntry<MdxNoBlockquoteWithoutMarker>
+  /**
+   * Disallow consecutive blank lines
+   */
+  'mdx/no-consecutive-blank-lines'?: Linter.RuleEntry<MdxNoConsecutiveBlankLines>
+  /**
+   * Disallow duplicate definitions
+   */
+  'mdx/no-duplicate-definitions'?: Linter.RuleEntry<MdxNoDuplicateDefinitions>
+  /**
+   * Disallow duplicate headings
+   */
+  'mdx/no-duplicate-headings'?: Linter.RuleEntry<MdxNoDuplicateHeadings>
+  /**
+   * Disallow duplicate headings within a section
+   */
+  'mdx/no-duplicate-headings-in-section'?: Linter.RuleEntry<MdxNoDuplicateHeadingsInSection>
+  /**
+   * Disallow emphasis used as a heading
+   */
+  'mdx/no-emphasis-as-heading'?: Linter.RuleEntry<MdxNoEmphasisAsHeading>
+  /**
+   * Disallow articles at the start of file names
+   */
+  'mdx/no-file-name-articles'?: Linter.RuleEntry<MdxNoFileNameArticles>
+  /**
+   * Disallow consecutive dashes in file names
+   */
+  'mdx/no-file-name-consecutive-dashes'?: Linter.RuleEntry<MdxNoFileNameConsecutiveDashes>
+  /**
+   * Disallow irregular characters in file names
+   */
+  'mdx/no-file-name-irregular-characters'?: Linter.RuleEntry<MdxNoFileNameIrregularCharacters>
+  /**
+   * Disallow mixed case in file names
+   */
+  'mdx/no-file-name-mixed-case'?: Linter.RuleEntry<MdxNoFileNameMixedCase>
+  /**
+   * Disallow initial or final dashes in file names
+   */
+  'mdx/no-file-name-outer-dashes'?: Linter.RuleEntry<MdxNoFileNameOuterDashes>
+  /**
+   * Enforce one space between heading markers and content
+   */
+  'mdx/no-heading-content-indent'?: Linter.RuleEntry<MdxNoHeadingContentIndent>
+  /**
+   * Disallow punctuation at the end of headings
+   */
+  'mdx/no-heading-punctuation'?: Linter.RuleEntry<MdxNoHeadingPunctuation>
+  /**
+   * Disallow literal URLs
+   */
+  'mdx/no-literal-urls'?: Linter.RuleEntry<MdxNoLiteralUrls>
+  /**
+   * Disallow multiple top-level headings
+   */
+  'mdx/no-multiple-toplevel-headings'?: Linter.RuleEntry<MdxNoMultipleToplevelHeadings>
+  /**
+   * Disallow shell code prefixed by dollar signs
+   */
+  'mdx/no-shell-dollars'?: Linter.RuleEntry<MdxNoShellDollars>
+  /**
+   * Disallow shortcut reference images
+   */
+  'mdx/no-shortcut-reference-image'?: Linter.RuleEntry<MdxNoShortcutReferenceImage>
+  /**
+   * Disallow shortcut reference links
+   */
+  'mdx/no-shortcut-reference-link'?: Linter.RuleEntry<MdxNoShortcutReferenceLink>
+  /**
+   * Disallow indentation before table rows
+   */
+  'mdx/no-table-indentation'?: Linter.RuleEntry<MdxNoTableIndentation>
+  /**
+   * Disallow undefined references
+   */
+  'mdx/no-undefined-references'?: Linter.RuleEntry<MdxNoUndefinedReferences>
+  /**
+   * Disallow unused definitions
+   */
+  'mdx/no-unused-definitions'?: Linter.RuleEntry<MdxNoUnusedDefinitions>
+  /**
+   * Enforce a consistent ordered list marker style
+   */
+  'mdx/ordered-list-marker-style'?: Linter.RuleEntry<MdxOrderedListMarkerStyle>
+  /**
+   * Enforce ordered list marker values
+   */
+  'mdx/ordered-list-marker-value'?: Linter.RuleEntry<MdxOrderedListMarkerValue>
+  /**
+   * Linter integration with remark plugins
+   */
+  'mdx/remark'?: Linter.RuleEntry<MdxRemark>
+  /**
+   * Enforce a consistent thematic rule style
+   */
+  'mdx/rule-style'?: Linter.RuleEntry<MdxRuleStyle>
+  /**
+   * Enforce a consistent strong marker
+   */
+  'mdx/strong-marker'?: Linter.RuleEntry<MdxStrongMarker>
+  /**
+   * Enforce table cell padding
+   */
+  'mdx/table-cell-padding'?: Linter.RuleEntry<MdxTableCellPadding>
+  /**
+   * Enforce table pipe alignment
+   */
+  'mdx/table-pipe-alignment'?: Linter.RuleEntry<MdxTablePipeAlignment>
+  /**
+   * Enforce table pipes
+   */
+  'mdx/table-pipes'?: Linter.RuleEntry<MdxTablePipes>
+  /**
+   * Enforce a consistent unordered list marker
+   */
+  'mdx/unordered-list-marker-style'?: Linter.RuleEntry<MdxUnorderedListMarkerStyle>
+  /**
    * Enforce a particular style for multiline comments
    * @see https://eslint.org/docs/latest/rules/multiline-comment-style
    * @deprecated
@@ -15541,6 +15741,185 @@ type MaxStatements = []|[(number | {
 type MaxStatementsPerLine = []|[{
   max?: number
 }]
+// ----- mdx/blockquote-indentation -----
+type MdxBlockquoteIndentation = []|[(number | string)]
+// ----- mdx/checkbox-character-style -----
+type MdxCheckboxCharacterStyle = []|[("consistent" | {
+  checked?: ("consistent" | "X" | "x")
+  unchecked?: (" " | "\t" | "consistent")
+})]
+// ----- mdx/code-block-style -----
+type MdxCodeBlockStyle = []|[("consistent" | "fenced" | "indented")]
+// ----- mdx/definition-case -----
+type MdxDefinitionCase = []|[{
+  enabled: true
+}]
+// ----- mdx/definition-spacing -----
+type MdxDefinitionSpacing = []|[{
+  enabled: true
+}]
+// ----- mdx/emphasis-marker -----
+type MdxEmphasisMarker = []|[("_" | "*" | "consistent")]
+// ----- mdx/fenced-code-flag -----
+type MdxFencedCodeFlag = []|[(string[] | {
+  allowEmpty?: boolean
+  flags?: string[]
+})]
+// ----- mdx/fenced-code-marker -----
+type MdxFencedCodeMarker = []|[("`" | "~" | "consistent")]
+// ----- mdx/final-definition -----
+type MdxFinalDefinition = []|[{
+  enabled: true
+}]
+// ----- mdx/final-newline -----
+type MdxFinalNewline = []|[{
+  enabled: true
+}]
+// ----- mdx/hard-break-spaces -----
+type MdxHardBreakSpaces = []|[{
+  allowSpaces?: boolean
+}]
+// ----- mdx/heading-increment -----
+type MdxHeadingIncrement = []|[{
+  enabled: true
+}]
+// ----- mdx/heading-style -----
+type MdxHeadingStyle = []|[("atx-closed" | "atx" | "consistent" | "setext")]
+// ----- mdx/link-title-style -----
+type MdxLinkTitleStyle = []|[("\"" | "'" | "()" | "consistent")]
+// ----- mdx/list-item-bullet-indent -----
+type MdxListItemBulletIndent = []|[{
+  enabled: true
+}]
+// ----- mdx/list-item-content-indent -----
+type MdxListItemContentIndent = []|[{
+  enabled: true
+}]
+// ----- mdx/list-item-indent -----
+type MdxListItemIndent = []|[("mixed" | "one" | "tab")]
+// ----- mdx/list-item-spacing -----
+type MdxListItemSpacing = []|[{
+  checkBlanks?: boolean
+}]
+// ----- mdx/maximum-heading-length -----
+type MdxMaximumHeadingLength = []|[(number | {
+  size?: (number | null)
+  stringLength?: unknown
+})]
+// ----- mdx/maximum-line-length -----
+type MdxMaximumLineLength = []|[(number | {
+  size?: (number | null)
+})]
+// ----- mdx/no-blockquote-without-marker -----
+type MdxNoBlockquoteWithoutMarker = []|[{
+  enabled: true
+}]
+// ----- mdx/no-consecutive-blank-lines -----
+type MdxNoConsecutiveBlankLines = []|[{
+  enabled: true
+}]
+// ----- mdx/no-duplicate-definitions -----
+type MdxNoDuplicateDefinitions = []|[{
+  enabled: true
+}]
+// ----- mdx/no-duplicate-headings -----
+type MdxNoDuplicateHeadings = []|[{
+  enabled: true
+}]
+// ----- mdx/no-duplicate-headings-in-section -----
+type MdxNoDuplicateHeadingsInSection = []|[{
+  enabled: true
+}]
+// ----- mdx/no-emphasis-as-heading -----
+type MdxNoEmphasisAsHeading = []|[{
+  enabled: true
+}]
+// ----- mdx/no-file-name-articles -----
+type MdxNoFileNameArticles = []|[{
+  enabled: true
+}]
+// ----- mdx/no-file-name-consecutive-dashes -----
+type MdxNoFileNameConsecutiveDashes = []|[{
+  enabled: true
+}]
+// ----- mdx/no-file-name-irregular-characters -----
+type MdxNoFileNameIrregularCharacters = []|[(string | {
+  [k: string]: unknown | undefined
+} | null)]
+// ----- mdx/no-file-name-mixed-case -----
+type MdxNoFileNameMixedCase = []|[{
+  enabled: true
+}]
+// ----- mdx/no-file-name-outer-dashes -----
+type MdxNoFileNameOuterDashes = []|[{
+  enabled: true
+}]
+// ----- mdx/no-heading-content-indent -----
+type MdxNoHeadingContentIndent = []|[{
+  enabled: true
+}]
+// ----- mdx/no-heading-punctuation -----
+type MdxNoHeadingPunctuation = []|[(string | {
+  [k: string]: unknown | undefined
+} | null)]
+// ----- mdx/no-literal-urls -----
+type MdxNoLiteralUrls = []|[{
+  enabled: true
+}]
+// ----- mdx/no-multiple-toplevel-headings -----
+type MdxNoMultipleToplevelHeadings = []|[number]
+// ----- mdx/no-shell-dollars -----
+type MdxNoShellDollars = []|[{
+  enabled: true
+}]
+// ----- mdx/no-shortcut-reference-image -----
+type MdxNoShortcutReferenceImage = []|[{
+  enabled: true
+}]
+// ----- mdx/no-shortcut-reference-link -----
+type MdxNoShortcutReferenceLink = []|[{
+  enabled: true
+}]
+// ----- mdx/no-table-indentation -----
+type MdxNoTableIndentation = []|[{
+  enabled: true
+}]
+// ----- mdx/no-undefined-references -----
+type MdxNoUndefinedReferences = []|[{
+  allow?: (string | {
+    [k: string]: unknown | undefined
+  })[]
+  allowShortcutLink?: boolean
+}]
+// ----- mdx/no-unused-definitions -----
+type MdxNoUnusedDefinitions = []|[{
+  enabled: true
+}]
+// ----- mdx/ordered-list-marker-style -----
+type MdxOrderedListMarkerStyle = []|[("." | ")" | "consistent")]
+// ----- mdx/ordered-list-marker-value -----
+type MdxOrderedListMarkerValue = []|[("one" | "ordered" | "single")]
+// ----- mdx/remark -----
+type MdxRemark = []|[{
+  deprecationWarnings?: boolean
+  native?: boolean
+}]
+// ----- mdx/rule-style -----
+type MdxRuleStyle = []|[string]
+// ----- mdx/strong-marker -----
+type MdxStrongMarker = []|[("_" | "*" | "consistent")]
+// ----- mdx/table-cell-padding -----
+type MdxTableCellPadding = []|[("compact" | "consistent" | "padded")]
+// ----- mdx/table-pipe-alignment -----
+type MdxTablePipeAlignment = []|[{
+  enabled: true
+}]
+// ----- mdx/table-pipes -----
+type MdxTablePipes = []|[{
+  enabled: true
+}]
+// ----- mdx/unordered-list-marker-style -----
+type MdxUnorderedListMarkerStyle = []|[("-" | "*" | "+" | "consistent")]
 // ----- multiline-comment-style -----
 type MultilineCommentStyle = ([]|[("starred-block" | "bare-block")] | []|["separate-lines"]|["separate-lines", {
   checkJSDoc?: boolean
@@ -27519,4 +27898,4 @@ type Yoda = []|[("always" | "never")]|[("always" | "never"), {
   onlyEquality?: boolean
 }]
 // Names of all the configs
-export type ConfigNames = 'vinicunca/gitignore' | 'vinicunca/ignores' | 'vinicunca/javascript/setup' | 'vinicunca/javascript/rules' | 'vinicunca/eslint-comments/rules' | 'vinicunca/command/rules' | 'vinicunca/perfectionist/rules' | 'vinicunca/node/rules' | 'vinicunca/jsdoc/setup' | 'vinicunca/jsdoc/rules' | 'vinicunca/imports/rules' | 'vinicunca/e18e/rules' | 'vinicunca/unicorn/setup' | 'vinicunca/unicorn/rules' | 'vinicunca/jsx/setup' | 'vinicunca/typescript/setup' | 'vinicunca/typescript/parser' | 'vinicunca/typescript/type-aware-parser' | 'vinicunca/typescript/rules' | 'vinicunca/typescript/rules-type-aware' | 'vinicunca/typescript/erasable-syntax-only' | 'vinicunca/antislop/setup' | 'vinicunca/antislop/rules/universal' | 'vinicunca/antislop/rules/javascript' | 'vinicunca/stylistic/rules' | 'vinicunca/regexp/rules' | 'vinicunca/test/setup' | 'vinicunca/test/rules' | 'vinicunca/vue/setup' | 'vinicunca/vue/rules' | 'vinicunca/react/setup' | 'vinicunca/react/rules' | 'vinicunca/react/typescript' | 'vinicunca/react/type-aware-rules' | 'vinicunca/nextjs/setup' | 'vinicunca/nextjs/rules' | 'vinicunca/solid/setup' | 'vinicunca/solid/rules' | 'vinicunca/svelte/setup' | 'vinicunca/svelte/rules' | 'vinicunca/unocss' | 'vinicunca/astro/setup' | 'vinicunca/astro/rules' | 'vinicunca/jsonc/setup' | 'vinicunca/jsonc/rules' | 'vinicunca/sort/package-json' | 'vinicunca/sort/tsconfig' | 'vinicunca/pnpm/package-json' | 'vinicunca/pnpm/pnpm-workspace-yaml' | 'vinicunca/pnpm/pnpm-workspace-yaml-stylistic' | 'vinicunca/pnpm/pnpm-workspace-yaml-sort' | 'vinicunca/yaml/setup' | 'vinicunca/yaml/rules' | 'vinicunca/toml/setup' | 'vinicunca/toml/rules' | 'vinicunca/markdown/setup' | 'vinicunca/markdown/processor' | 'vinicunca/markdown/parser' | 'vinicunca/markdown/rules' | 'vinicunca/markdown/disables/markdown' | 'vinicunca/markdown/disables' | 'vinicunca/formatter/setup' | 'vinicunca/formatter/css' | 'vinicunca/formatter/scss' | 'vinicunca/formatter/less' | 'vinicunca/formatter/html' | 'vinicunca/formatter/xml' | 'vinicunca/formatter/svg' | 'vinicunca/formatter/markdown' | 'vinicunca/formatter/astro' | 'vinicunca/formatter/astro/disables' | 'vinicunca/formatter/graphql' | 'vinicunca/angular/setup' | 'vinicunca/angular/rules/ts' | 'vinicunca/angular/rules/template' | 'vinicunca/disables/scripts' | 'vinicunca/disables/cli' | 'vinicunca/disables/bin' | 'vinicunca/disables/dts' | 'vinicunca/disables/cjs' | 'vinicunca/disables/config-files'
+export type ConfigNames = 'vinicunca/gitignore' | 'vinicunca/ignores' | 'vinicunca/javascript/setup' | 'vinicunca/javascript/rules' | 'vinicunca/eslint-comments/rules' | 'vinicunca/command/rules' | 'vinicunca/perfectionist/rules' | 'vinicunca/node/rules' | 'vinicunca/jsdoc/setup' | 'vinicunca/jsdoc/rules' | 'vinicunca/imports/rules' | 'vinicunca/e18e/rules' | 'vinicunca/unicorn/setup' | 'vinicunca/unicorn/rules' | 'vinicunca/jsx/setup' | 'vinicunca/typescript/setup' | 'vinicunca/typescript/parser' | 'vinicunca/typescript/type-aware-parser' | 'vinicunca/typescript/rules' | 'vinicunca/typescript/rules-type-aware' | 'vinicunca/typescript/erasable-syntax-only' | 'vinicunca/antislop/setup' | 'vinicunca/antislop/rules/universal' | 'vinicunca/antislop/rules/javascript' | 'vinicunca/stylistic/rules' | 'vinicunca/regexp/rules' | 'vinicunca/test/setup' | 'vinicunca/test/rules' | 'vinicunca/vue/setup' | 'vinicunca/vue/rules' | 'vinicunca/react/setup' | 'vinicunca/react/rules' | 'vinicunca/react/typescript' | 'vinicunca/react/type-aware-rules' | 'vinicunca/nextjs/setup' | 'vinicunca/nextjs/rules' | 'vinicunca/solid/setup' | 'vinicunca/solid/rules' | 'vinicunca/svelte/setup' | 'vinicunca/svelte/rules' | 'vinicunca/unocss' | 'vinicunca/astro/setup' | 'vinicunca/astro/rules' | 'vinicunca/jsonc/setup' | 'vinicunca/jsonc/rules' | 'vinicunca/sort/package-json' | 'vinicunca/sort/tsconfig' | 'vinicunca/pnpm/package-json' | 'vinicunca/pnpm/pnpm-workspace-yaml' | 'vinicunca/pnpm/pnpm-workspace-yaml-stylistic' | 'vinicunca/pnpm/pnpm-workspace-yaml-sort' | 'vinicunca/yaml/setup' | 'vinicunca/yaml/rules' | 'vinicunca/toml/setup' | 'vinicunca/toml/rules' | 'vinicunca/markdown/setup' | 'vinicunca/markdown/processor' | 'vinicunca/markdown/parser' | 'vinicunca/markdown/rules' | 'vinicunca/markdown/disables/markdown' | 'vinicunca/markdown/disables/code' | 'vinicunca/formatter/setup' | 'vinicunca/formatter/css' | 'vinicunca/formatter/scss' | 'vinicunca/formatter/less' | 'vinicunca/formatter/html' | 'vinicunca/formatter/xml' | 'vinicunca/formatter/svg' | 'vinicunca/formatter/markdown' | 'vinicunca/formatter/mdx' | 'vinicunca/formatter/astro' | 'vinicunca/formatter/astro/disables' | 'vinicunca/formatter/graphql' | 'vinicunca/mdx/setup' | 'vinicunca/mdx/rules' | 'vinicunca/mdx/disables/code' | 'vinicunca/angular/setup' | 'vinicunca/angular/rules/ts' | 'vinicunca/angular/rules/template' | 'vinicunca/disables/scripts' | 'vinicunca/disables/cli' | 'vinicunca/disables/bin' | 'vinicunca/disables/dts' | 'vinicunca/disables/cjs' | 'vinicunca/disables/config-files'
