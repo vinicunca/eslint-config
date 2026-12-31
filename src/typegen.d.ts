@@ -8082,11 +8082,6 @@ export interface RuleOptions {
    */
   'test/no-mocks-import'?: Linter.RuleEntry<[]>
   /**
-   * disallow focused/only tests
-   * @see https://github.com/levibuzolic/eslint-plugin-no-only-tests
-   */
-  'test/no-only-tests'?: Linter.RuleEntry<TestNoOnlyTests>
-  /**
    * disallow the use of certain matchers
    * @see https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/no-restricted-matchers.md
    */
@@ -23973,13 +23968,6 @@ type TestNoLargeSnapshots = []|[{
   allowedSnapshots?: {
     [k: string]: unknown[] | undefined
   }
-}]
-// ----- test/no-only-tests -----
-type TestNoOnlyTests = []|[{
-  block?: string[]
-  focus?: string[]
-  functions?: string[]
-  fix?: boolean
 }]
 // ----- test/no-restricted-matchers -----
 type TestNoRestrictedMatchers = []|[{
